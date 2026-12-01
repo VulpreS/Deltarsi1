@@ -1,6 +1,6 @@
 # ETHUSDT 1H — multi-wave DeltaRSI divergence × liquidity proxy
 
-Dataset: 9599 closed candles, 2025-10-26T12:00:00+00:00 to 2026-11-30T10:00:00+00:00.
+Dataset: 9631 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-01T18:00:00+00:00.
 
 ## Causal wave rule
 
