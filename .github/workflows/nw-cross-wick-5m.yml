@@ -1,0 +1,26 @@
+name: NW cross wick 5m
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nw-cross-wick-5m.yml'
+      - 'research/nw_cross_wick_5m.py'
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTCUSDT, ETHUSDT, TONUSDT, BNBUSDT, XRPUSDT, LINKUSDT]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas requests
+      - run: python research/nw_cross_wick_5m.py ${{ matrix.symbol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nw-wick-${{ matrix.symbol }}
+          path: nw_cross_wick_results/
