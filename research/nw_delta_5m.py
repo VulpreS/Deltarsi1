@@ -4,26 +4,38 @@ import requests, time
 from pathlib import Path
 from datetime import datetime, timezone
 def load(sym):
-    end=int(pd.Timestamp.now(tz='UTC').floor('5min').timestamp()*1000)-1
-    start=end-1095*86400000
-    rows=[]
-    s=requests.Session()
-    while end>=start:
-        for attempt in range(5):
-            try:
-                r=s.get('https://api.bybit.com/v5/market/kline',params=dict(category='linear',symbol=sym,interval=5,end=end,limit=1000),timeout=30)
-                j=r.json()
-                if j['retCode']!=0: raise RuntimeError(j)
-                a=j['result']['list']; break
-            except Exception:
-                if attempt==4: raise
-                time.sleep(2**attempt)
-        if not a: break
-        rows.extend(a); end=min(int(x[0]) for x in a)-1
-        time.sleep(.08)
-    d=pd.DataFrame(rows,columns=['t','o','h','l','c','v','turn']).astype(float).drop_duplicates('t').sort_values('t')
-    d=d[d.t>=start].reset_index(drop=True)
-    if len(d)<20000 or (d.t.diff().dropna()!=300000).any(): raise ValueError('Missing or discontinuous candles '+sym)
+    import io, zipfile, calendar
+    from concurrent.futures import ThreadPoolExecutor
+    today=pd.Timestamp.now(tz='UTC').normalize()
+    end=today.replace(day=1)-pd.Timedelta(days=1)
+    start=(end-pd.DateOffset(years=3)+pd.Timedelta(days=1)).replace(day=1)
+    months=pd.date_range(start,end,freq='MS')
+    def month(m):
+        date=m.strftime('%Y-%m')
+        p=f'data/futures/um/monthly/klines/{sym}/5m/{sym}-5m-{date}.zip'
+        for base in ['https://data.binance.vision/','https://s3-ap-northeast-1.amazonaws.com/data.binance.vision/']:
+            for attempt in range(3):
+                try:
+                    r=requests.get(base+p,timeout=45)
+                    if r.status_code==404: break
+                    r.raise_for_status()
+                    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                        with z.open(next(n for n in z.namelist() if n.endswith('.csv'))) as f:
+                            x=pd.read_csv(f,header=None,usecols=range(6),names=['t','o','h','l','c','v'])
+                    x=x.apply(pd.to_numeric,errors='coerce').dropna()
+                    print(sym,date,len(x),flush=True)
+                    return x
+                except Exception as e:
+                    print(sym,date,str(e),flush=True)
+                    time.sleep(attempt+1)
+        return None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parts=list(pool.map(month,months))
+    first=next((i for i,x in enumerate(parts) if x is not None),None)
+    if first is None or any(x is None for x in parts[first:]):raise RuntimeError('Missing archive '+sym)
+    d=pd.concat(parts[first:]).drop_duplicates('t').sort_values('t').reset_index(drop=True)
+    if len(d)<20000 or (d.t.diff().dropna()!=300000).any():raise RuntimeError('Discontinuous data '+sym)
+    print('SOURCE Binance Vision USD-M monthly 5m',sym,flush=True)
     return d
 def study(d,sym):
     c=d.c; diff=c.diff(); up=diff.clip(lower=0); dn=-diff.clip(upper=0)
