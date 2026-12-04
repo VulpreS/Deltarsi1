@@ -14,6 +14,7 @@ def study(d,sym):
     r=100*u/(u+v); D=(r-r.ewm(span=7,adjust=False).mean()).to_numpy()
     A=pd.concat([d.h-d.l,(d.h-d.c.shift()).abs(),(d.l-d.c.shift()).abs()],axis=1).max(axis=1).ewm(alpha=1/14,adjust=False).mean().to_numpy()
     cut=T[-1]-90*86400000
+    E={p:d.c.ewm(span=p,adjust=False).mean().to_numpy() for p in (50,100,200)}
     records=[]
     for sma,n,h in [(18,18,8),(6,30,10)]:
         w=np.exp(-.5*(np.arange(n)/h)**2);w/=w.sum()
@@ -43,6 +44,14 @@ def study(d,sym):
                 if T[i]<cut<=T[i+48]:return
                 e=O[i+1]
                 row=dict(symbol=sym,sma=sma,length=n,h=h,side=s,kind=kind,t=int(T[i]),oos=bool(T[i]>=cut),fade=f[0],lobe_ratio=f[1],peak_ratio=f[2],lobes=f[3],pairs=f[4],delay=delay,stop_pct=100*s*(e-stop)/e,nw_slope=s*(N[i]-N[i-3])/A[i])
+                for p,eavg in E.items():
+                    row[f'ema{p}_dist']=s*(C[i]-eavg[i])/A[i]
+                    row[f'ema{p}_slope']=s*(eavg[i]-eavg[i-5])/A[i]
+                    row[f'ema{p}_cross']=bool(s*(C[i]-eavg[i])>0 and s*(C[i-1]-eavg[i-1])<=0)
+                    row[f'ema{p}_nw_dist']=abs(N[i]-eavg[i])/A[i]
+                row['ema_count']=sum(row[f'ema{p}_dist']>0 for p in E)
+                row['ema_stack']=bool(s*(E[50][i]-E[100][i])>0 and s*(E[100][i]-E[200][i])>0)
+                row['ema_all_slope']=all(row[f'ema{p}_slope']>0 for p in E)
                 for k in (3,6,12,24,48):
                     hi=H[i+1:i+k+1];lo=L[i+1:i+k+1]
                     row[f'mfe{k}']=100*max(0,(max(hi)-e)/e if s==1 else (e-min(lo))/e)
@@ -105,9 +114,26 @@ def report(x):
                 row[col]=b[col].mean()
             rows.append(row)
     return pd.DataFrame(rows)
+
+def ema_report(x):
+    rows=[]
+    for (sma,side,oos,kind),a in x.groupby(['sma','side','oos','kind']):
+        groups={'all':a,'above_all_directional':a[a.ema_count==3],'against_all':a[a.ema_count==0],'mixed':a[a.ema_count.between(1,2)],'ordered':a[a.ema_stack],'ordered_and_slope':a[a.ema_stack & a.ema_all_slope]}
+        for p in (50,100,200):
+            groups[f'cross_ema{p}']=a[a[f'ema{p}_cross']]
+            groups[f'nw_near_ema{p}']=a[a[f'ema{p}_nw_dist']<=.25]
+        for name,b in groups.items():
+            if len(b)<20:continue
+            row=dict(sma=sma,side=side,oos=oos,kind=kind,group=name,n=len(b))
+            for col in ['ret12','ret24','ret48','mfe24','mae24','g_0_0','n_0_0','g_1_0.01','n_1_0.01']:
+                if col in b:row[col]=b[col].mean()
+            rows.append(row)
+    return pd.DataFrame(rows)
 if __name__=='__main__':
     sym=sys.argv[1];d=load(sym);x=study(d,sym);r=report(x)
     p=Path('nw_wave_results');p.mkdir(exist_ok=True)
     x.to_csv(p/(sym+'_events.csv.gz'),index=False,compression='gzip');r.to_csv(p/(sym+'_summary.csv'),index=False)
+    er=ema_report(x);er.to_csv(p/(sym+'_ema_summary.csv'),index=False)
+    print('EMA SUMMARY',sym,flush=True);print(er[er.oos].to_string(index=False),flush=True)
     print('SUMMARY',sym, len(d),len(x),flush=True)
     print(r[r.oos].to_string(index=False),flush=True)
