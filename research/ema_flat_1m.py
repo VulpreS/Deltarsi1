@@ -8,7 +8,7 @@ def study(d,sym):
     c=d.c;C=c.to_numpy();O=d.o.to_numpy();H=d.h.to_numpy();L=d.l.to_numpy()
     T=d.t.to_numpy(np.int64);split=np.searchsorted(T,T[-1]+60000-90*86400000)
     if c.iloc[split:].nunique()<2:raise ValueError('Invalid OOS')
-    dt=pd.to_datetime(T,unit='ms',utc=True).tz_convert('Europe/Moscow')
+    dt=pd.to_datetime(T+60000,unit='ms',utc=True).tz_convert('Europe/Moscow')
     hour=dt.hour.to_numpy();dow=dt.dayofweek.to_numpy()
     atr=pd.concat([d.h-d.l,(d.h-c.shift()).abs(),(d.l-c.shift()).abs()],axis=1).max(axis=1).ewm(alpha=1/14,adjust=False).mean()
     ema={n:c.ewm(span=n,adjust=False).mean() for n in [9,21,50,100,200]}
@@ -44,6 +44,20 @@ def study(d,sym):
                     if n:rows.append(dict(symbol=sym,period=period,pair=name,q=quant,age=minage,n=n,coverage=n/mask.sum(),past_flat=past[hit].mean(),future_flat=future[hit].mean(),base_future=future[mask].mean(),base_past=past[mask].mean()))
             if quant==.2:
                 for age0 in [1,15,30]:masks[f'avoid_{name}_{age0}']=age<age0
+        # Duration of convergence: consecutive minutes of falling smoothed gap.
+        sm=pd.Series(gap).ewm(span=5,adjust=False).mean().to_numpy()
+        conv=sm<np.r_[np.nan,sm[:-1]]
+        starts=np.flatnonzero(conv&~np.r_[False,conv[:-1]])
+        ends=np.flatnonzero(conv&~np.r_[conv[1:],False])+1
+        age=np.zeros(len(c),np.int32)
+        for a,b in zip(starts,ends):age[a:b]=np.arange(1,b-a+1)
+        for period,mask in [('train',train),('test',test)]:
+            lo,hi=(1000,split-W) if period=='train' else (split,len(c)-W)
+            durations=(ends-starts)[(starts>=lo)&(ends<=hi)]
+            if len(durations):spells.append(dict(symbol=sym,period=period,pair=name,q=-2,threshold=np.nan,n=len(durations),median=np.median(durations),p75=np.quantile(durations,.75),p90=np.quantile(durations,.9),mean=durations.mean()))
+            for minage in [1,5,15,30,60]:
+                hit=mask&(age>=minage);n=hit.sum()
+                if n:rows.append(dict(symbol=sym,period=period,pair=name,q=-2,age=minage,n=n,coverage=n/mask.sum(),past_flat=past[hit].mean(),future_flat=future[hit].mean(),base_future=future[mask].mean(),base_past=past[mask].mean()))
         # shrinking spread over 15 minutes, separate from low absolute spread
         shrinking=gap<np.r_[np.full(15,np.nan),gap[:-15]]
         for period,mask in [('train',train),('test',test)]:
