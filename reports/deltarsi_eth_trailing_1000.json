@@ -18,8 +18,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.01,
-        "half2_pct": 4.92,
+        "half1_pct": 1.18,
+        "half2_pct": 4.75,
         "funding_paid": 135.6
       },
       {
@@ -180,8 +180,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 2.02,
-        "half2_pct": 5.68,
+        "half1_pct": 2.18,
+        "half2_pct": 5.51,
         "funding_paid": 67.8
       },
       {
