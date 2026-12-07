@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install numpy pandas requests numba xgboost
+      - run: pip install numpy pandas requests numba xgboost scikit-learn
       - run: python research/nw_autonomous_strategy.py ${{ matrix.symbol }}
       - uses: actions/upload-artifact@v4
         with:
