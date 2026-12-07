@@ -59,7 +59,7 @@ def study(d,sym):
             features[f'v_eff{w}']=ratio((c-c.shift(w)).abs()/atr,features[f'rvol{w}'])
             features[f'absorb{w}']=ratio(features[f'rvol{w}'],(c-c.shift(w)).abs()/atr+.1)
     # Volume weighted price, relative to recent price volatility.
-    vw=ratio((c*q).rolling(60).sum(),q.rolling(60).sum())
+    vw=ratio(q.rolling(60).sum(),d.v.rolling(60).sum())
     features['vwapdist']=(c-vw)/atr
     ema=c.ewm(span=100,adjust=False).mean().to_numpy();col=colors(c,1)
     flips=pd.Series((np.sign(col)!=np.sign(np.r_[0,col[:-1]]))&(col!=0)&(np.r_[0,col[:-1]]!=0)).rolling(120).sum().to_numpy()
