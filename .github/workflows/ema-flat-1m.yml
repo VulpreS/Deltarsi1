@@ -1,0 +1,26 @@
+name: EMA flat duration and time 1m
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/ema_flat_1m.py'
+      - '.github/workflows/ema-flat-1m.yml'
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTCUSDT, ETHUSDT, BNBUSDT, XRPUSDT, LINKUSDT]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas requests
+      - run: python research/ema_flat_1m.py ${{ matrix.symbol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ema-flat-${{ matrix.symbol }}
+          path: ema_flat_results/
