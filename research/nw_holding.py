@@ -145,7 +145,7 @@ def study(d,sym):
     test['train_net16']=train.net16;test['train_n']=train.n
     test['mean']=test.gross/test.n.clip(lower=1)
     robust=test[(test.n>=30)&(test.train_net16>0)&(test.net16>0)].sort_values('net16',ascending=False)
-    print('SUMMARY',json.dumps(dict(symbol=sym,configs=len(test),positive16=int(((test.n>=30)&(test.net16>0)).sum()),robust16=len(robust),decisions=decisions,robust=robust.reset_index().head(12).to_dict('records'))),flush=True)
+    print('SUMMARY',json.dumps(dict(symbol=sym,configs=len(test),positive16=int(((test.n>=30)&(test.net16>0)).sum()),robust16=len(robust),decisions=decisions,robust=robust.reset_index().head(12).to_dict('records')),default=lambda x:x.item() if isinstance(x,np.generic) else str(x)),flush=True)
     # compact aggregate matched controls and potential summaries
     g=grid[(grid.source=='price')&(grid['filter']=='order')&(grid.cap==1440)&(grid.fold>0)]
     print('CONTROL_START',flush=True);print(g.groupby(['tf','ht','stop','exit'])[metrics].sum().reset_index().to_csv(index=False),flush=True);print('CONTROL_END',flush=True)
