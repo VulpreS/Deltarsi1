@@ -125,8 +125,8 @@ def study(d,sym):
         # Keep only the chosen model globally after both NW variants.
     best=max(configs,key=lambda x:x[0]);score,row,te,model,threshold,cols,ids,end,ret,mask,test,risk=best
     if score<=-1e9:row['approved']=False
-    else:row['approved']=True
-    row.update({'test_'+k:v for k,v in te.items()});row['threshold']=threshold;row['features']=cols
+    else:row['approved']=False # research only; reused holdout and no fresh forward validation
+    row.update({'test_'+k:v for k,v in te.items()});row['threshold']=threshold;row['features']=cols;row['rvat_baseline']=base.to_dict()
     if model is not None:model.save_model(str(p/(sym+'_model.json')))
     (p/(sym+'_strategy.json')).write_text(json.dumps(row,indent=2))
     grid=pd.DataFrame([dict(x[1],**{'test_'+k:v for k,v in x[2].items()}) for x in configs]);grid.to_csv(p/(sym+'_grid.csv'),index=False)
