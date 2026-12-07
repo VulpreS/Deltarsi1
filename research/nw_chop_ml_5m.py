@@ -53,6 +53,8 @@ def run(d,sym):
         y=((future_cross>=6)&(future_er<=.25)).astype(int)
         train=np.arange(500,val-24);v=np.arange(val,split-24);testidx=np.arange(split,valid_end)
         model=XGBClassifier(n_estimators=180,max_depth=3,learning_rate=.05,subsample=.8,colsample_bytree=.8,n_jobs=2,random_state=42,eval_metric='logloss')
+        if y.iloc[train].nunique()<2 or y.iloc[v].nunique()<2 or y.iloc[testidx].nunique()<2:
+            print('INVALID_REGIME_LABEL',sym,sma,flush=True);continue
         model.fit(F.iloc[train],y.iloc[train])
         p=model.predict_proba(F)[:,1]
         print('MODEL',sym,sma,'val_auc',roc_auc_score(y.iloc[v],p[v]),'test_auc',roc_auc_score(y.iloc[testidx],p[testidx]),'test_prevalence',y.iloc[testidx].mean(),flush=True)
@@ -91,6 +93,8 @@ def run(d,sym):
                 if name=='base':
                     for i,j,g,reason in trades:
                         details.append(dict(symbol=sym,sma=sma,oos=test,entry=T.iloc[i],exit=T.iloc[j],side=int(sig[i]),gross_pct=g,reason=reason,cross12=x12.iloc[i],cross24=x24.iloc[i],cross48=x48.iloc[i],er24=er.iloc[i],gap_atr=gap.iloc[i],slope_atr=sig[i]*slope.iloc[i]))
+    if not out:
+        raise RuntimeError('No valid configurations for '+sym)
     r=pd.DataFrame(out);t=pd.DataFrame(details)
     t['bucket']=pd.cut(t.cross24,[-1,1,3,5,7,np.inf],labels=['0-1','2-3','4-5','6-7','8+'])
     b=t.groupby(['sma','oos','bucket'],observed=True).gross_pct.agg(['size','mean','sum']).reset_index()
@@ -98,7 +102,9 @@ def run(d,sym):
     print('GRID',sym,flush=True);print(r.to_csv(index=False),flush=True)
     print('SELECTED',sym,flush=True)
     for sma in [6,18]:
-        a=r[(r.sma==sma)&(~r.oos)];base=a[a['filter']=='base'].iloc[0]
+        a=r[(r.sma==sma)&(~r.oos)]
+        if not len(a):continue
+        base=a[a['filter']=='base'].iloc[0]
         eligible=a[(a.n>=.25*base.n)&(a['filter']!='base')]
         if len(eligible):
             best=eligible.sort_values('mean',ascending=False).iloc[0]
