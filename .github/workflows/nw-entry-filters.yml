@@ -1,0 +1,26 @@
+name: NW entry filters
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/nw_entry_filters.py'
+      - '.github/workflows/nw-entry-filters.yml'
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTCUSDT, ETHUSDT]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas requests numba
+      - run: python research/nw_entry_filters.py ${{ matrix.symbol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nw-entry-filters-${{ matrix.symbol }}
+          path: nw_entry_filters_results/
