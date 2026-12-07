@@ -1,0 +1,22 @@
+name: NW winrate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/nw_winrate.py'
+      - '.github/workflows/nw-winrate.yml'
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTCUSDT, ETHUSDT]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas requests numba
+      - run: python research/nw_winrate.py ${{ matrix.symbol }}
