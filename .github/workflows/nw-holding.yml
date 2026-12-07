@@ -1,0 +1,26 @@
+name: NW holding
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/nw_holding.py'
+      - '.github/workflows/nw-holding.yml'
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTCUSDT, ETHUSDT, BNBUSDT, XRPUSDT, LINKUSDT, SOLUSDT]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas requests numba
+      - run: python research/nw_holding.py ${{ matrix.symbol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nw-holding-${{ matrix.symbol }}
+          path: nw_holding_results/
