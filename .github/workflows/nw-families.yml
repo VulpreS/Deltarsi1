@@ -1,0 +1,26 @@
+name: NW strategy families
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/nw_families.py'
+      - '.github/workflows/nw-families.yml'
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTCUSDT, ETHUSDT, BNBUSDT, XRPUSDT, LINKUSDT]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas requests numba
+      - run: python research/nw_families.py ${{ matrix.symbol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: families-${{ matrix.symbol }}
+          path: nw_families_results/
