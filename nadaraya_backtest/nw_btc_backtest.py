@@ -1,4 +1,4 @@
-import argparse,time
+import argparse,time,io,gzip,concurrent.futures
 import numpy as np
 import pandas as pd
 import requests
@@ -6,6 +6,18 @@ import requests
 DAY=86400000
 
 def download(start,end,exchange):
+    if exchange=='bybit':
+        # Public Bybit historical trades archive, aggregated to 1m.
+        days=pd.date_range(pd.Timestamp(start,unit='ms',tz='UTC').floor('D'),pd.Timestamp(end-1,unit='ms',tz='UTC').floor('D'),freq='D')
+        def day(d):
+            url=f'https://public.bybit.com/trading/BTCUSDT/BTCUSDT{d:%Y-%m-%d}.csv.gz'
+            r=requests.get(url,timeout=180);r.raise_for_status()
+            x=pd.read_csv(io.BytesIO(r.content),compression='gzip',usecols=['timestamp','price','size'])
+            x['timestamp']=pd.to_datetime(x.timestamp,unit='s',utc=True);x=x.sort_values('timestamp',kind='stable').set_index('timestamp')
+            b=x.price.resample('min').ohlc();b['volume']=x['size'].resample('min').sum();b=b.dropna().reset_index();return b
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            return pd.concat(pool.map(day,days),ignore_index=True)
+
     rows=[]; cur=start
     while cur<end:
         if exchange=='bybit':
