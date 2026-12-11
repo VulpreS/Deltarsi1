@@ -41,9 +41,9 @@ jobs:
           key: btc-um-1m-monthly-202611-v1
       - name: Offline replay
         env:
-          MODE: ${{ inputs.mode || 'baseline' }}
-          OPENAI_MODEL: ${{ inputs.model || vars.OPENAI_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MODE: ${{ inputs.mode || 'vision' }}
+          OPENAI_MODEL: ${{ inputs.model || vars.OPENAI_MODEL || 'gpt-5.4-mini' }}
+          OPENAI_API_KEY: ${{ secrets.GPT }}
           DAYS: ${{ inputs.days || '1' }}
           MAX_CALLS: ${{ inputs.max_calls || '100' }}
         run: |
