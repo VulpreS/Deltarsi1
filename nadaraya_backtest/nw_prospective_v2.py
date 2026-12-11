@@ -71,6 +71,7 @@ def dataset(df):
 
 
 import copy
+import os
 from sklearn.linear_model import LogisticRegression
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import mean_absolute_error
@@ -157,6 +158,7 @@ def main():
     offsets=np.arange(-63,1)
     labels=['up','impulse_1']+[f'long_{a}' for a in TARGETS]+[f'short_{a}' for a in TARGETS]
     for fold,cut in enumerate(range(480*DAY,len(df)-90*DAY+1,90*DAY)):
+        if os.getenv('FOLD') is not None and fold!=int(os.environ['FOLD']):continue
         tr=np.flatnonzero((ids>=cut-360*DAY)&(ids<cut-60*DAY-480))
         va=np.flatnonzero((ids>=cut-60*DAY)&(ids<cut-480))
         te=np.flatnonzero((ids>=cut)&(ids<cut+90*DAY-480))
@@ -164,10 +166,18 @@ def main():
         for name,nf,task in specs:
             torch.manual_seed(42)
             def build(ix):
-                return np.stack([F[j][np.maximum(0,pos[ix,j,None]+offsets),:nf] for j in range(len(TFS))],1)
+                out=np.empty((len(ix),len(TFS),len(offsets),nf),np.float32)
+                for j in range(len(TFS)):out[:,j]=F[j][np.maximum(0,pos[ix,j,None]+offsets),:nf]
+                return out
             x=build(tr);v=build(va);u=build(te)
             # use float64 reduction to avoid accumulation error; fit on training only
-            mu=x.mean(axis=(0,2),keepdims=True,dtype=np.float64).astype(np.float32);sd=x.std(axis=(0,2),keepdims=True,dtype=np.float64).astype(np.float32)+1e-5
+            mu=np.zeros((1,len(TFS),1,nf),np.float32);sd=np.ones_like(mu)
+            for j in range(len(TFS)):
+                # exact moments on training, bounded temporary memory
+                a=x[:,j];m=a.mean(axis=(0,1),dtype=np.float64)
+                sq=np.zeros(nf,np.float64)
+                for chunk in np.array_split(a,32):sq+=np.square(chunk.astype(np.float64)-m).sum(axis=(0,1))
+                mu[0,j,0]=m;sd[0,j,0]=np.sqrt(sq/(a.shape[0]*a.shape[1]))+1e-5
             for a in [x,v,u]:
                 a-=mu;a/=sd;np.clip(a,-10,10,out=a)
             model=Seq(nf,task);opt=torch.optim.AdamW(model.parameters(),lr=.001)
