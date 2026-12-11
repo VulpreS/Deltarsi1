@@ -18,11 +18,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy pandas requests
+      - uses: actions/cache@v4
+        with:
+          path: nadaraya_backtest/market_cache
+          key: btc-um-1m-20261210-v1
+          restore-keys: btc-um-1m-
       - name: Run both strategies
         shell: bash
         run: |
           set -o pipefail
-          python -u nw_btc_backtest.py --exchange bybit --end '2026-12-11 08:00' | tee results.txt
+          python -u nw_btc_backtest.py --exchange binance --end '2026-12-10 00:00' | tee results.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
