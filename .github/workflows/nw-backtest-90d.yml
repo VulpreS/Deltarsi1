@@ -8,7 +8,13 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        fold: [0, 1, 2, 3, 4, 5]
+    env:
+      FOLD: ${{ matrix.fold }}
     defaults:
       run:
         working-directory: nadaraya_backtest
@@ -28,15 +34,15 @@ jobs:
         with:
           path: nadaraya_backtest/monthly_cache
           key: btc-um-1m-monthly-202611-v1
-      - name: Run prospective neural forecasts
+      - name: Run prospective neural forecasts v2
         shell: bash
         run: |
           set -o pipefail
-          OMP_NUM_THREADS=2 python -u nw_prospective.py | tee results.txt
+          OMP_NUM_THREADS=2 python -u nw_prospective_v2.py | tee results.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nw-backtest-results
+          name: nw-forecast-v2-fold-${{ matrix.fold }}
           path: |
             nadaraya_backtest/results.txt
             nadaraya_backtest/forecast_*.csv
