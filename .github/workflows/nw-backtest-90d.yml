@@ -27,15 +27,15 @@ jobs:
         with:
           path: nadaraya_backtest/monthly_cache
           key: btc-um-1m-monthly-202611-v1
-      - name: Run regime walk forward
+      - name: Run DeltaRSI adaptive exit
         shell: bash
         run: |
           set -o pipefail
-          python -u nw_regime_walkforward.py | tee results.txt
+          python -u nw_delta_mtf_exit.py | tee results.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: nw-backtest-results
           path: |
             nadaraya_backtest/results.txt
-            nadaraya_backtest/regime_*.csv
+            nadaraya_backtest/delta_mtf_*.csv
