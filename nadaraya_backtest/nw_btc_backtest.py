@@ -6,38 +6,34 @@ import requests
 DAY=86400000
 
 def download(start,end,exchange):
-    if exchange=='bybit':
-        # Public Bybit historical trades archive, aggregated to 1m.
-        days=pd.date_range(pd.Timestamp(start,unit='ms',tz='UTC').floor('D'),pd.Timestamp(end-1,unit='ms',tz='UTC').floor('D'),freq='D')
-        def day(d):
-            url=f'https://public.bybit.com/trading/BTCUSDT/BTCUSDT{d:%Y-%m-%d}.csv.gz'
-            r=requests.get(url,timeout=180);r.raise_for_status()
-            x=pd.read_csv(io.BytesIO(r.content),compression='gzip',usecols=['timestamp','price','size'])
-            x['timestamp']=pd.to_datetime(x.timestamp,unit='s',utc=True);x=x.sort_values('timestamp',kind='stable').set_index('timestamp')
-            b=x.price.resample('min').ohlc();b['volume']=x['size'].resample('min').sum();b=b.dropna().reset_index();return b
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            return pd.concat(pool.map(day,days),ignore_index=True)
-
-    rows=[]; cur=start
-    while cur<end:
-        if exchange=='bybit':
-            url='https://api.bybit.com/v5/market/kline'
-            p=dict(category='linear',symbol='BTCUSDT',interval='1',start=cur,end=min(end-1,cur+999*60000),limit=1000)
-        else:
-            url='https://fapi.binance.com/fapi/v1/klines'
-            p=dict(symbol='BTCUSDT',interval='1m',startTime=cur,endTime=end-1,limit=1000)
-        for attempt in range(5):
-            try:
-                r=requests.get(url,params=p,timeout=30);r.raise_for_status();j=r.json()
-                a=j['result']['list'] if exchange=='bybit' else j
-                if not a: raise ValueError('Empty response')
-                a=sorted(a,key=lambda x:int(x[0]));break
-            except Exception:
-                if attempt==4: raise
-                time.sleep(2**attempt)
-        rows.extend(x[:6] for x in a);cur=int(a[-1][0])+60000
-        time.sleep(.12)
-    return pd.DataFrame(rows,columns=['timestamp','open','high','low','close','volume'])
+    import zipfile
+    from pathlib import Path
+    if exchange!='binance': raise ValueError('Use Binance Vision')
+    lo=pd.Timestamp(start,unit='ms',tz='UTC');hi=pd.Timestamp(end,unit='ms',tz='UTC')
+    cache=Path('market_cache');cache.mkdir(exist_ok=True)
+    days=pd.date_range(lo.floor('D'),(hi-pd.Timedelta(minutes=1)).floor('D'),freq='D')
+    def load_day(d):
+        date=d.strftime('%Y-%m-%d')
+        f=cache/f'BTCUSDT-1m-{date}.zip'
+        path=f'data/futures/um/daily/klines/BTCUSDT/1m/{f.name}'
+        if not f.exists():
+            for base in ['https://data.binance.vision/','https://s3-ap-northeast-1.amazonaws.com/data.binance.vision/']:
+                for attempt in range(3):
+                    try:
+                        r=requests.get(base+path,timeout=45);r.raise_for_status()
+                        with zipfile.ZipFile(io.BytesIO(r.content)) as z: z.testzip()
+                        f.write_bytes(r.content);break
+                    except Exception as e:
+                        print(date,str(e),flush=True);time.sleep(attempt+1)
+                if f.exists():break
+        with zipfile.ZipFile(f) as z:
+            with z.open(next(n for n in z.namelist() if n.endswith('.csv'))) as h:
+                x=pd.read_csv(h,header=None,usecols=list(range(6)),names=['timestamp','open','high','low','close','volume'])
+        x=x.apply(pd.to_numeric,errors='coerce').dropna()
+        print(date,len(x),flush=True)
+        return x
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        return pd.concat(pool.map(load_day,days),ignore_index=True)
 
 def prepare(df):
     t=df.timestamp
@@ -93,7 +89,7 @@ def stats(t):
     return dict(trades=len(r),wins=int((r>1e-8).sum()),losses=int((r< -1e-8).sum()),breakeven=int((r.abs()<=1e-8).sum()),winrate_pct=round(100*(r>1e-8).mean(),3),sum_pct=round(r.sum(),3),compound_pct=round(100*(curve.iloc[-1]-1),3),max_drawdown_pct=round(100*(1-curve/curve.cummax()).max(),3),profit_factor=round(r[r>0].sum()/-r[r<0].sum(),3) if (r<0).any() else None,avg_pct=round(r.mean(),4),exits=t.reason.value_counts().to_dict())
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--csv');p.add_argument('--exchange',choices=['bybit','binance'],default='bybit');p.add_argument('--end',default=None);p.add_argument('--length',type=int,default=88);p.add_argument('--bw',type=float,default=8);p.add_argument('--sma',type=int,default=18);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--csv');p.add_argument('--exchange',choices=['bybit','binance'],default='binance');p.add_argument('--end',default=None);p.add_argument('--length',type=int,default=18);p.add_argument('--bw',type=float,default=8);p.add_argument('--sma',type=int,default=18);a=p.parse_args()
     end=pd.Timestamp(a.end,tz='UTC') if a.end else pd.Timestamp.now(tz='UTC').floor('15min');start=end-pd.Timedelta(days=90);warm=start-pd.Timedelta(minutes=15*(a.length+a.sma+10));warm=warm.floor('15min')
     df=prepare(pd.read_csv(a.csv) if a.csv else download(int(warm.timestamp()*1000),int(end.timestamp()*1000),a.exchange));df=df.loc[(df.index>=warm)&(df.index<end)]
     expected=pd.date_range(warm,end-pd.Timedelta(minutes=1),freq='min');missing=expected.difference(df.index)
