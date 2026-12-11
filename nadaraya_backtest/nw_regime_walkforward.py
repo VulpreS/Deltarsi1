@@ -151,7 +151,7 @@ def main():
     for (cost,name),z in t.groupby(['cost','strategy']):
         for g in [-1,0,1,2,3,4]:
             for s in [0,1,-1]:
-                q=z[((z.phase==g) if g>=0 else True)&((z.side==s) if s else True)].sort_values('exit')
+                q=z.loc[((z.phase==g) if g>=0 else np.ones(len(z),bool))&((z.side==s) if s else np.ones(len(z),bool))].sort_values('exit')
                 m=metrics(q.net.to_numpy(),q.reason.to_numpy())
                 rows.append(dict(cost=cost,strategy=name,phase=g,side=s,**m))
     out=pd.DataFrame(rows);out.to_csv('regime_summary.csv',index=False)
