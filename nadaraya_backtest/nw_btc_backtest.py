@@ -51,7 +51,7 @@ def bars(df,n,length,bw,sma):
     b['nw']=b.close.rolling(sma).mean().rolling(length).apply(lambda x: x@w[::-1],raw=True)
     return b
 
-def run(df,signals,start,end,mode):
+def run(df,signals,start,end,mode,timeout_bars=0):
     trades=[]; pos=None
     def close(t,p,reason):
         nonlocal pos
@@ -60,6 +60,8 @@ def run(df,signals,start,end,mode):
         pos=None
     for t,o,h,l,c in df.loc[(df.index>=start)&(df.index<end),['open','high','low','close']].itertuples():
         s=signals.get(t)
+        if pos is not None and timeout_bars and t>=pos['time']+pd.Timedelta(minutes=3*timeout_bars) and pos['mfe'] < (.15 if mode==1 else .2):
+            close(t,o,'no_impulse')
         if pos is not None and mode==2 and s is not None and s[1]==-pos['side']:
             close(t,o,'reverse_3m')
         if pos is None and s is not None and s[0]:
@@ -84,9 +86,18 @@ def run(df,signals,start,end,mode):
         last=df[df.index<end].iloc[-1];close(last.name+pd.Timedelta(minutes=1),last.close,'end_of_test')
     return pd.DataFrame(trades,columns=['entry_time','exit_time','side','entry','exit','pnl_pct','reason','mfe_pct'])
 
+def streaks(r,ignore_be=False):
+    n=0;loss=0.;max_n=0;max_loss=0.
+    for v in r:
+        if v < -1e-8:
+            n+=1;loss-=v;max_n=max(max_n,n);max_loss=max(max_loss,loss)
+        elif not(ignore_be and abs(v)<=1e-8):
+            n=0;loss=0.
+    return {'max_losses':max_n,'max_sum_loss_pct':round(max_loss,4)}
+
 def stats(t):
     r=t.pnl_pct;eq=(1+r/100).cumprod();curve=pd.concat([pd.Series([1.]),eq],ignore_index=True)
-    return dict(trades=len(r),wins=int((r>1e-8).sum()),losses=int((r< -1e-8).sum()),breakeven=int((r.abs()<=1e-8).sum()),winrate_pct=round(100*(r>1e-8).mean(),3),sum_pct=round(r.sum(),3),compound_pct=round(100*(curve.iloc[-1]-1),3),max_drawdown_pct=round(100*(1-curve/curve.cummax()).max(),3),profit_factor=round(r[r>0].sum()/-r[r<0].sum(),3) if (r<0).any() else None,avg_pct=round(r.mean(),4),exits=t.reason.value_counts().to_dict())
+    return dict(trades=len(r),wins=int((r>1e-8).sum()),losses=int((r< -1e-8).sum()),breakeven=int((r.abs()<=1e-8).sum()),winrate_pct=round(100*(r>1e-8).mean(),3),sum_pct=round(r.sum(),3),compound_pct=round(100*(curve.iloc[-1]-1),3),max_drawdown_pct=round(100*(1-curve/curve.cummax()).max(),3),profit_factor=round(r[r>0].sum()/-r[r<0].sum(),3) if (r<0).any() else None,avg_pct=round(r.mean(),4),exits=t.reason.value_counts().to_dict(),loss_streak=streaks(r),loss_streak_ignore_be=streaks(r,True))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--csv');p.add_argument('--exchange',choices=['bybit','binance'],default='binance');p.add_argument('--end',default=None);p.add_argument('--length',type=int,default=18);p.add_argument('--bw',type=float,default=8);p.add_argument('--sma',type=int,default=18);a=p.parse_args()
@@ -98,6 +109,7 @@ def main():
     def cross(x):return np.where((x>0)&(x.shift()<=0),1,np.where((x<0)&(x.shift()>=0),-1,0))
     sig=dict(zip(b3.index,zip(cross(b3.close-b3.nw15),cross(b3.close-b3.nw))))
     print('Period UTC:',start,end,'1m bars:',len(df))
-    for mode in [1,2]:
-        t=run(df,sig,start,end,mode);t.to_csv(f'nw_test_{mode}_trades.csv',index=False);print('TEST',mode,stats(t));print(t.groupby('side').pnl_pct.agg(['count','sum','mean']))
+    for timeout in [0,4]:
+        for mode in [1,2]:
+            t=run(df,sig,start,end,mode,timeout);t.to_csv(f'nw_test_{mode}_timeout_{timeout}_trades.csv',index=False);print('TEST',mode,'TIMEOUT',timeout,stats(t));print(t.groupby('side').pnl_pct.agg(['count','sum','mean']));print(t.groupby('reason').pnl_pct.agg(['count','sum','mean']))
 if __name__=='__main__':main()
