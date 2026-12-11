@@ -1,0 +1,32 @@
+name: BTC Nadaraya 90-day backtest
+on:
+  push:
+    branches: [nw-backtest-90d]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: nadaraya_backtest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas requests
+      - name: Run both strategies
+        shell: bash
+        run: |
+          set -o pipefail
+          python -u nw_btc_backtest.py --exchange bybit --end '2026-12-11 08:00' | tee results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nw-backtest-results
+          path: |
+            nadaraya_backtest/results.txt
+            nadaraya_backtest/nw_test_*_trades.csv
