@@ -1,0 +1,30 @@
+name: NW ST market states
+on:
+  push:
+    branches: [nw-st-market-states]
+    paths: ['.github/workflows/nw-st-states.yml','nadaraya_backtest/nw_st_states.py']
+  workflow_dispatch:
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas requests numba scikit-learn
+      - uses: actions/cache@v4
+        with:
+          path: nadaraya_backtest/monthly_cache
+          key: btc-um-1m-monthly-202611-v1
+      - run: python -u nw_st_states.py
+        working-directory: nadaraya_backtest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nw-st-state-results
+          path: |
+            nadaraya_backtest/transitions_*.csv
+            nadaraya_backtest/forward_*.csv
+            nadaraya_backtest/prediction_*.csv
+            nadaraya_backtest/states_*.csv.gz
