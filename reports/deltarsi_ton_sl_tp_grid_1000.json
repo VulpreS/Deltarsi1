@@ -1,7 +1,7 @@
 {
-  "source_sha256": "370495597533855b269b5c791930d1db8c4e5dfa67f0f974bcc502892179209c",
+  "source_sha256": "1ac7a187aa6e441d2ec6228bd8ad0683de272b7f9c77bbc87db9d519aa50ca0d",
   "window": [
-    1765627200000,
+    1765728000000,
     1782788400000
   ],
   "symbol": "TONUSDT",
@@ -364,8 +364,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.84,
-        "half2_pct": -2.71,
+        "half1_pct": 4.81,
+        "half2_pct": -2.67,
         "funding_paid": 21.6
       },
       {
@@ -380,8 +380,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.29,
-        "half2_pct": -2.4,
+        "half1_pct": 4.25,
+        "half2_pct": -2.37,
         "funding_paid": 27.3
       },
       {
@@ -396,8 +396,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -0.8,
-        "half2_pct": -2.34,
+        "half1_pct": -0.83,
+        "half2_pct": -2.31,
         "funding_paid": 36.6
       },
       {
@@ -412,8 +412,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -0.4,
-        "half2_pct": -2.02,
+        "half1_pct": -0.43,
+        "half2_pct": -1.98,
         "funding_paid": 38.1
       },
       {
@@ -428,8 +428,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -2.3,
-        "half2_pct": -1.39,
+        "half1_pct": -2.33,
+        "half2_pct": -1.36,
         "funding_paid": 43.5
       },
       {
@@ -444,8 +444,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -1.96,
-        "half2_pct": -2.47,
+        "half1_pct": -2.0,
+        "half2_pct": -2.44,
         "funding_paid": 49.8
       },
       {
@@ -460,8 +460,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -1.6,
-        "half2_pct": -2.11,
+        "half1_pct": -1.63,
+        "half2_pct": -2.07,
         "funding_paid": 49.8
       },
       {
@@ -508,8 +508,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.84,
-        "half2_pct": 1.37,
+        "half1_pct": 4.81,
+        "half2_pct": 1.4,
         "funding_paid": 24.0
       },
       {
@@ -524,8 +524,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.29,
-        "half2_pct": 2.18,
+        "half1_pct": 4.25,
+        "half2_pct": 2.22,
         "funding_paid": 32.4
       },
       {
@@ -540,8 +540,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.23,
-        "half2_pct": 2.98,
+        "half1_pct": 1.2,
+        "half2_pct": 3.01,
         "funding_paid": 48.3
       },
       {
@@ -556,8 +556,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.76,
-        "half2_pct": 2.42,
+        "half1_pct": 1.72,
+        "half2_pct": 2.46,
         "funding_paid": 55.2
       },
       {
@@ -589,7 +589,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 2.97,
-        "half2_pct": -3.71,
+        "half2_pct": -3.7,
         "funding_paid": 97.8
       },
       {
@@ -652,8 +652,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.84,
-        "half2_pct": 1.19,
+        "half1_pct": 4.81,
+        "half2_pct": 1.23,
         "funding_paid": 24.3
       },
       {
@@ -668,8 +668,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.29,
-        "half2_pct": 2.01,
+        "half1_pct": 4.25,
+        "half2_pct": 2.04,
         "funding_paid": 32.7
       },
       {
@@ -733,7 +733,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 2.97,
-        "half2_pct": -4.08,
+        "half2_pct": -4.07,
         "funding_paid": 97.8
       },
       {
@@ -796,8 +796,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.84,
-        "half2_pct": 1.03,
+        "half1_pct": 4.81,
+        "half2_pct": 1.06,
         "funding_paid": 24.3
       },
       {
@@ -812,8 +812,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.29,
-        "half2_pct": 1.84,
+        "half1_pct": 4.25,
+        "half2_pct": 1.87,
         "funding_paid": 32.7
       },
       {
@@ -877,7 +877,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 2.97,
-        "half2_pct": -4.45,
+        "half2_pct": -4.44,
         "funding_paid": 97.8
       },
       {
@@ -940,8 +940,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.84,
-        "half2_pct": 0.85,
+        "half1_pct": 4.81,
+        "half2_pct": 0.89,
         "funding_paid": 24.6
       },
       {
@@ -956,8 +956,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.29,
-        "half2_pct": 1.67,
+        "half1_pct": 4.25,
+        "half2_pct": 1.7,
         "funding_paid": 33.0
       },
       {
@@ -972,8 +972,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.29,
-        "half2_pct": 0.21,
+        "half1_pct": 1.26,
+        "half2_pct": 0.25,
         "funding_paid": 46.8
       },
       {
@@ -988,8 +988,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.82,
-        "half2_pct": -0.64,
+        "half1_pct": 1.78,
+        "half2_pct": -0.6,
         "funding_paid": 52.2
       },
       {
@@ -1037,7 +1037,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 3.33,
-        "half2_pct": -4.8,
+        "half2_pct": -4.79,
         "funding_paid": 97.8
       },
       {
@@ -1084,8 +1084,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.84,
-        "half2_pct": 0.52,
+        "half1_pct": 4.81,
+        "half2_pct": 0.55,
         "funding_paid": 24.6
       },
       {
@@ -1100,8 +1100,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.29,
-        "half2_pct": 1.33,
+        "half1_pct": 4.25,
+        "half2_pct": 1.36,
         "funding_paid": 33.0
       },
       {
@@ -1116,8 +1116,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.29,
-        "half2_pct": 2.2,
+        "half1_pct": 1.26,
+        "half2_pct": 2.23,
         "funding_paid": 57.3
       },
       {
@@ -1132,8 +1132,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.82,
-        "half2_pct": 1.54,
+        "half1_pct": 1.78,
+        "half2_pct": 1.57,
         "funding_paid": 62.7
       },
       {
@@ -1518,8 +1518,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 5.25,
-        "half2_pct": -2.52,
+        "half1_pct": 5.23,
+        "half2_pct": -2.5,
         "funding_paid": 10.8
       },
       {
@@ -1534,8 +1534,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.67,
-        "half2_pct": -2.21,
+        "half1_pct": 4.64,
+        "half2_pct": -2.19,
         "funding_paid": 13.65
       },
       {
@@ -1550,8 +1550,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -0.43,
-        "half2_pct": -2.06,
+        "half1_pct": -0.45,
+        "half2_pct": -2.04,
         "funding_paid": 18.3
       },
       {
@@ -1566,8 +1566,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -0.03,
-        "half2_pct": -1.73,
+        "half1_pct": -0.05,
+        "half2_pct": -1.7,
         "funding_paid": 19.05
       },
       {
@@ -1582,8 +1582,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -1.89,
-        "half2_pct": -1.08,
+        "half1_pct": -1.92,
+        "half2_pct": -1.06,
         "funding_paid": 21.75
       },
       {
@@ -1598,8 +1598,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -1.54,
-        "half2_pct": -2.13,
+        "half1_pct": -1.57,
+        "half2_pct": -2.11,
         "funding_paid": 24.9
       },
       {
@@ -1614,8 +1614,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": -1.18,
-        "half2_pct": -1.77,
+        "half1_pct": -1.21,
+        "half2_pct": -1.75,
         "funding_paid": 24.9
       },
       {
@@ -1662,8 +1662,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 5.25,
-        "half2_pct": 1.53,
+        "half1_pct": 5.23,
+        "half2_pct": 1.55,
         "funding_paid": 12.0
       },
       {
@@ -1678,8 +1678,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.67,
-        "half2_pct": 2.37,
+        "half1_pct": 4.64,
+        "half2_pct": 2.4,
         "funding_paid": 16.2
       },
       {
@@ -1694,8 +1694,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.64,
-        "half2_pct": 3.25,
+        "half1_pct": 1.61,
+        "half2_pct": 3.28,
         "funding_paid": 24.15
       },
       {
@@ -1710,8 +1710,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 2.18,
-        "half2_pct": 2.72,
+        "half1_pct": 2.16,
+        "half2_pct": 2.74,
         "funding_paid": 27.6
       },
       {
@@ -1726,8 +1726,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 3.11,
-        "half2_pct": -3.15,
+        "half1_pct": 3.12,
+        "half2_pct": -3.16,
         "funding_paid": 48.3
       },
       {
@@ -1806,8 +1806,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 5.25,
-        "half2_pct": 1.36,
+        "half1_pct": 5.23,
+        "half2_pct": 1.38,
         "funding_paid": 12.15
       },
       {
@@ -1822,8 +1822,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.67,
-        "half2_pct": 2.2,
+        "half1_pct": 4.64,
+        "half2_pct": 2.23,
         "funding_paid": 16.35
       },
       {
@@ -1870,7 +1870,7 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 3.11,
+        "half1_pct": 3.12,
         "half2_pct": -3.52,
         "funding_paid": 48.3
       },
@@ -1950,8 +1950,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 5.25,
-        "half2_pct": 1.19,
+        "half1_pct": 5.23,
+        "half2_pct": 1.22,
         "funding_paid": 12.15
       },
       {
@@ -1966,8 +1966,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.67,
-        "half2_pct": 2.03,
+        "half1_pct": 4.64,
+        "half2_pct": 2.06,
         "funding_paid": 16.35
       },
       {
@@ -2014,7 +2014,7 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 3.11,
+        "half1_pct": 3.12,
         "half2_pct": -3.89,
         "funding_paid": 48.3
       },
@@ -2031,7 +2031,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 3.46,
-        "half2_pct": -3.87,
+        "half2_pct": -3.88,
         "funding_paid": 48.9
       },
       {
@@ -2047,7 +2047,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 3.82,
-        "half2_pct": -3.86,
+        "half2_pct": -3.87,
         "funding_paid": 48.9
       },
       {
@@ -2094,8 +2094,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 5.25,
-        "half2_pct": 1.02,
+        "half1_pct": 5.23,
+        "half2_pct": 1.05,
         "funding_paid": 12.3
       },
       {
@@ -2110,8 +2110,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.67,
-        "half2_pct": 1.86,
+        "half1_pct": 4.64,
+        "half2_pct": 1.89,
         "funding_paid": 16.5
       },
       {
@@ -2126,8 +2126,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.67,
-        "half2_pct": 0.45,
+        "half1_pct": 1.65,
+        "half2_pct": 0.48,
         "funding_paid": 23.4
       },
       {
@@ -2142,8 +2142,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 2.22,
-        "half2_pct": -0.38,
+        "half1_pct": 2.19,
+        "half2_pct": -0.36,
         "funding_paid": 26.1
       },
       {
@@ -2158,7 +2158,7 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 3.11,
+        "half1_pct": 3.12,
         "half2_pct": -4.26,
         "funding_paid": 48.3
       },
@@ -2175,7 +2175,7 @@
         "breach_total": false,
         "first_breach": null,
         "half1_pct": 3.46,
-        "half2_pct": -4.24,
+        "half2_pct": -4.25,
         "funding_paid": 48.9
       },
       {
@@ -2238,8 +2238,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 5.25,
-        "half2_pct": 0.69,
+        "half1_pct": 5.23,
+        "half2_pct": 0.72,
         "funding_paid": 12.3
       },
       {
@@ -2254,8 +2254,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 4.67,
-        "half2_pct": 1.53,
+        "half1_pct": 4.64,
+        "half2_pct": 1.55,
         "funding_paid": 16.5
       },
       {
@@ -2270,8 +2270,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 1.67,
-        "half2_pct": 2.54,
+        "half1_pct": 1.65,
+        "half2_pct": 2.56,
         "funding_paid": 28.65
       },
       {
@@ -2286,8 +2286,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 2.22,
-        "half2_pct": 1.88,
+        "half1_pct": 2.19,
+        "half2_pct": 1.91,
         "funding_paid": 31.35
       },
       {
@@ -2302,8 +2302,8 @@
         "breach_daily_days": 0,
         "breach_total": false,
         "first_breach": null,
-        "half1_pct": 3.11,
-        "half2_pct": -4.99,
+        "half1_pct": 3.12,
+        "half2_pct": -5.0,
         "funding_paid": 48.3
       },
       {
@@ -2357,8 +2357,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 2.18,
+          "half1_pct": 4.25,
+          "half2_pct": 2.22,
           "funding_paid": 32.4
         },
         {
@@ -2373,8 +2373,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 2.01,
+          "half1_pct": 4.25,
+          "half2_pct": 2.04,
           "funding_paid": 32.7
         },
         {
@@ -2389,8 +2389,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 1.37,
+          "half1_pct": 4.81,
+          "half2_pct": 1.4,
           "funding_paid": 24.0
         },
         {
@@ -2405,8 +2405,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 1.84,
+          "half1_pct": 4.25,
+          "half2_pct": 1.87,
           "funding_paid": 32.7
         },
         {
@@ -2421,8 +2421,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 1.19,
+          "half1_pct": 4.81,
+          "half2_pct": 1.23,
           "funding_paid": 24.3
         },
         {
@@ -2437,8 +2437,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 1.67,
+          "half1_pct": 4.25,
+          "half2_pct": 1.7,
           "funding_paid": 33.0
         },
         {
@@ -2453,8 +2453,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 1.03,
+          "half1_pct": 4.81,
+          "half2_pct": 1.06,
           "funding_paid": 24.3
         },
         {
@@ -2469,8 +2469,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 0.85,
+          "half1_pct": 4.81,
+          "half2_pct": 0.89,
           "funding_paid": 24.6
         },
         {
@@ -2485,8 +2485,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 1.33,
+          "half1_pct": 4.25,
+          "half2_pct": 1.36,
           "funding_paid": 33.0
         },
         {
@@ -2501,8 +2501,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 0.52,
+          "half1_pct": 4.81,
+          "half2_pct": 0.55,
           "funding_paid": 24.6
         },
         {
@@ -2517,8 +2517,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 1.23,
-          "half2_pct": 2.98,
+          "half1_pct": 1.2,
+          "half2_pct": 3.01,
           "funding_paid": 48.3
         },
         {
@@ -2533,8 +2533,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 1.76,
-          "half2_pct": 2.42,
+          "half1_pct": 1.72,
+          "half2_pct": 2.46,
           "funding_paid": 55.2
         }
       ],
@@ -2551,8 +2551,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 2.18,
+          "half1_pct": 4.25,
+          "half2_pct": 2.22,
           "funding_paid": 32.4
         },
         {
@@ -2567,8 +2567,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 2.01,
+          "half1_pct": 4.25,
+          "half2_pct": 2.04,
           "funding_paid": 32.7
         },
         {
@@ -2583,8 +2583,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 1.37,
+          "half1_pct": 4.81,
+          "half2_pct": 1.4,
           "funding_paid": 24.0
         },
         {
@@ -2599,8 +2599,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.29,
-          "half2_pct": 1.84,
+          "half1_pct": 4.25,
+          "half2_pct": 1.87,
           "funding_paid": 32.7
         },
         {
@@ -2615,8 +2615,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.84,
-          "half2_pct": 1.19,
+          "half1_pct": 4.81,
+          "half2_pct": 1.23,
           "funding_paid": 24.3
         }
       ]
@@ -2637,8 +2637,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 2.37,
+          "half1_pct": 4.64,
+          "half2_pct": 2.4,
           "funding_paid": 16.2
         },
         {
@@ -2653,8 +2653,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 2.2,
+          "half1_pct": 4.64,
+          "half2_pct": 2.23,
           "funding_paid": 16.35
         },
         {
@@ -2669,8 +2669,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 1.53,
+          "half1_pct": 5.23,
+          "half2_pct": 1.55,
           "funding_paid": 12.0
         },
         {
@@ -2685,8 +2685,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 2.03,
+          "half1_pct": 4.64,
+          "half2_pct": 2.06,
           "funding_paid": 16.35
         },
         {
@@ -2701,8 +2701,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 1.36,
+          "half1_pct": 5.23,
+          "half2_pct": 1.38,
           "funding_paid": 12.15
         },
         {
@@ -2717,8 +2717,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 1.86,
+          "half1_pct": 4.64,
+          "half2_pct": 1.89,
           "funding_paid": 16.5
         },
         {
@@ -2733,8 +2733,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 1.19,
+          "half1_pct": 5.23,
+          "half2_pct": 1.22,
           "funding_paid": 12.15
         },
         {
@@ -2749,8 +2749,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 1.02,
+          "half1_pct": 5.23,
+          "half2_pct": 1.05,
           "funding_paid": 12.3
         },
         {
@@ -2765,8 +2765,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 1.53,
+          "half1_pct": 4.64,
+          "half2_pct": 1.55,
           "funding_paid": 16.5
         },
         {
@@ -2781,8 +2781,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 0.69,
+          "half1_pct": 5.23,
+          "half2_pct": 0.72,
           "funding_paid": 12.3
         },
         {
@@ -2797,8 +2797,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 2.18,
-          "half2_pct": 2.72,
+          "half1_pct": 2.16,
+          "half2_pct": 2.74,
           "funding_paid": 27.6
         },
         {
@@ -2813,8 +2813,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 1.64,
-          "half2_pct": 3.25,
+          "half1_pct": 1.61,
+          "half2_pct": 3.28,
           "funding_paid": 24.15
         }
       ],
@@ -2831,8 +2831,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 2.37,
+          "half1_pct": 4.64,
+          "half2_pct": 2.4,
           "funding_paid": 16.2
         },
         {
@@ -2847,8 +2847,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 2.2,
+          "half1_pct": 4.64,
+          "half2_pct": 2.23,
           "funding_paid": 16.35
         },
         {
@@ -2863,8 +2863,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 1.53,
+          "half1_pct": 5.23,
+          "half2_pct": 1.55,
           "funding_paid": 12.0
         },
         {
@@ -2879,8 +2879,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 4.67,
-          "half2_pct": 2.03,
+          "half1_pct": 4.64,
+          "half2_pct": 2.06,
           "funding_paid": 16.35
         },
         {
@@ -2895,8 +2895,8 @@
           "breach_daily_days": 0,
           "breach_total": false,
           "first_breach": null,
-          "half1_pct": 5.25,
-          "half2_pct": 1.36,
+          "half1_pct": 5.23,
+          "half2_pct": 1.38,
           "funding_paid": 12.15
         }
       ]
