@@ -1,0 +1,26 @@
+name: NW 2h grid
+on:
+  push:
+    branches: [nw-st-market-states]
+    paths: ['.github/workflows/nw-2h-grid.yml']
+  workflow_dispatch:
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas requests numba
+      - uses: actions/cache@v4
+        with:
+          path: nadaraya_backtest/monthly_cache
+          key: btc-um-1m-monthly-202611-v1
+      - run: python -u nw_2h_grid.py
+        working-directory: nadaraya_backtest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nw-2h-grid
+          path: nadaraya_backtest/nw_2h_grid.csv
