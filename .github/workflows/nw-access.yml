@@ -1,0 +1,31 @@
+name: NW API access check
+on:
+  push:
+    branches: [research/nw-prop-20261215]
+    paths: ['.github/workflows/nw-access.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check OpenAI model listing without inference
+        env:
+          OPENAI_API_KEY: ${{ secrets.GPT }}
+        run: |
+          python3 -I - <<'PY'
+          import os, urllib.request, urllib.error, json
+          key = os.environ.get("OPENAI_API_KEY")
+          if not key:
+              raise SystemExit("GPT unavailable")
+          req = urllib.request.Request("https://api.openai.com/v1/models",headers={"Authorization":"Bearer "+key})
+          try:
+              with urllib.request.urlopen(req,timeout=20) as response:
+                  models=json.load(response)["data"]
+          except urllib.error.HTTPError as exc:
+              raise SystemExit("HTTP "+str(exc.code))
+          except Exception:
+              raise SystemExit("Request failed")
+          print("Model list OK. Astra listed:",any(m["id"]=="gpt-6.3-astra" for m in models))
+          PY
