@@ -23,6 +23,27 @@ def signals(d,tf,mode):
  elif mode=='fade':sig=side*((side==trend)&(side*z<0)&(side*z.diff()>0)&(side*z.shift().diff()<=0))
  elif mode=='break':sig=trend*(((trend>0)&(c>x.h.shift().rolling(24).max()))|((trend<0)&(c<x.l.shift().rolling(24).min())))
  else:sig=side*(cross&(side==trend))
+ if mode=='ridge':
+  # At bar open, use only completed candles. Predict next 24h open/open return.
+  H=24//tf
+  features=pd.concat([(c-nw)/atr,nw.diff(3)/atr,z,z.diff(),r,atr/c,
+                      c.pct_change(H),c.pct_change(7*H),
+                      (x.h-c)/(x.h-x.l),(c-x.l)/(x.h-x.l)],axis=1).shift()
+  target=x.o.shift(-H)/x.o-1
+  pred=pd.Series(0.,index=x.index)
+  for date in pd.date_range('2024-01','2025-12',freq='MS'):
+   train=(x.index>=date-pd.DateOffset(months=18)) & (x.index<date-pd.Timedelta(hours=24)) & features.notna().all(axis=1)
+   test=(x.index>=date)&(x.index<date+pd.DateOffset(months=1))
+   f=features.loc[train]
+   assert len(f)>1000 and f.index[-1]+pd.Timedelta(hours=24)<date
+   norm=((features-f.mean())/f.std().clip(lower=1e-8)).clip(-5,5).fillna(0)
+   A=norm.loc[train].values
+   y=target.loc[train].values
+   coef=np.linalg.solve(A.T@A+len(y)*.1*np.eye(A.shape[1]),A.T@(y-y.mean()))
+   pred.loc[test]=norm.loc[test].values@coef+y.mean()
+  direction=side.shift()
+  entry=direction*((direction==trend.shift())&(direction*pred>.003))
+  return pd.DataFrame(dict(sig=entry,atr=atr.shift(),side=direction)).reindex(d.index).ffill()
  return pd.DataFrame(dict(sig=sig,atr=atr,side=side)).shift().reindex(d.index).ffill()
 D=[load(s) for s in ['BTC','ETH']]
 def run(tf,mode,start,end,cost,k):
@@ -82,3 +103,20 @@ assert len(out)==24
 out.to_csv('quarterly.csv',index=False)
 for col in ['base','stress']:
  print(col,'compounded', (1+out[col]).prod()-1,'months >= 5%',sum(out[col]>=.05))
+
+# Evaluate pre-specified model, with risk screens as research flags only.
+ml=[]
+for tf in [2,4]:
+ for k in [1.5,2,2.5]:
+  for cost in [.001,.0015]:
+   row,m=run(tf,'ridge','2024','2025',cost,k)
+   assert len(m)==24 and np.isfinite(row[5:]).all()
+   ml.append(row+[row[-2]>-7 and row[-1]>-3 and row[9]==24])
+   m.to_csv(f'ridge_{tf}_{k}_{cost}.csv')
+report=pd.DataFrame(ml,columns='hours mode start ATR cost trades total_pct median_pct worst_month_pct months_ge5 positive_months drawdown_pct daily_low_pct meets_screen'.split()).round(4)
+report.to_csv('ridge.csv',index=False)
+print(report.to_string(index=False))
+import os
+if os.getenv('GITHUB_STEP_SUMMARY'):
+ with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+  print('### BTC + ETH | 2024–25 | monthly ridge refit, no funding, approximate intraday lows\n```\n'+report.to_string(index=False)+'\n```',file=summary)
