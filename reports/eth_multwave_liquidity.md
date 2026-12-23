@@ -1,6 +1,6 @@
 # ETHUSDT 1H — multi-wave DeltaRSI divergence × liquidity proxy
 
-Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+00:00.
+Dataset: 10148 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-23T07:00:00+00:00.
 
 ## Causal wave rule
 
@@ -13,7 +13,7 @@ Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+
 
 ## Results by group (directional close-to-close, before fees)
 
-### All 2–4 wave divergences: 22 signals
+### All 2–4 wave divergences: 23 signals
 
 | Horizon | N | Win rate | Mean return | Mean MFE | Mean MAE |
 |---|---:|---:|---:|---:|---:|
@@ -37,7 +37,7 @@ Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+
 | 120h | 6 | 50.0% | +1.851% | +8.449% | -4.997% |
 | 168h | 6 | 66.7% | +0.090% | +8.877% | -6.515% |
 
-### Wave 3 divergences: 7 signals
+### Wave 3 divergences: 8 signals
 
 | Horizon | N | Win rate | Mean return | Mean MFE | Mean MAE |
 |---|---:|---:|---:|---:|---:|
@@ -61,7 +61,7 @@ Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+
 | 120h | 9 | 55.6% | +0.924% | +4.765% | -3.596% |
 | 168h | 9 | 66.7% | +2.436% | +7.307% | -4.022% |
 
-### Divergences near liquidity: 18 signals
+### Divergences near liquidity: 19 signals
 
 | Horizon | N | Win rate | Mean return | Mean MFE | Mean MAE |
 |---|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@ Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+
 | 120h | 4 | 75.0% | +0.518% | +3.879% | -4.336% |
 | 168h | 4 | 25.0% | -0.739% | +4.499% | -4.336% |
 
-### Divergences near or swept: 19 signals
+### Divergences near or swept: 20 signals
 
 | Horizon | N | Win rate | Mean return | Mean MFE | Mean MAE |
 |---|---:|---:|---:|---:|---:|
@@ -113,7 +113,6 @@ Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+
 
 | UTC | Direction | Wave | Entry USDT | Delta peak | Near zone | Sweep |
 |---|---|---:|---:|---:|---|---|
-| 2025-11-08T05:00:00+00:00 | short | 4 | 3431.18 | 35.998 | yes | no |
 | 2025-12-06T01:00:00+00:00 | long | 2 | 3026.82 | 56.356 | yes | no |
 | 2025-12-07T15:00:00+00:00 | long | 3 | 3027.01 | 32.07 | yes | no |
 | 2026-02-03T06:00:00+00:00 | short | 2 | 2320.48 | 31.769 | yes | no |
@@ -133,6 +132,7 @@ Dataset: 10125 closed candles, 2025-10-26T12:00:00+00:00 to 2026-12-22T08:00:00+
 | 2026-09-23T11:00:00+00:00 | long | 4 | 2727.96 | 31.58 | yes | no |
 | 2026-09-23T14:00:00+00:00 | long | 4 | 2676.36 | 33.461 | no | no |
 | 2026-11-14T12:00:00+00:00 | long | 2 | 1900.06 | 22.52 | yes | no |
+| 2026-12-23T05:00:00+00:00 | short | 3 | 1521.91 | 55.301 | yes | no |
 
 ## Limitations
 
