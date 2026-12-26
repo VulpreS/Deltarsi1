@@ -1,6 +1,6 @@
 # ETHUSDT 1H — DeltaRSI exploratory report
 
-Closed candles: **10197**; from 2025-10-26T12:00:00+00:00 to 2026-12-25T08:00:00+00:00.
+Closed candles: **10220**; from 2025-10-26T12:00:00+00:00 to 2026-12-26T07:00:00+00:00.
 
 ## Method
 SMA(21) → Wilder RSI(12) → EMA(7), then mirrored logarithmic delta exactly as in Delta.
@@ -9,7 +9,7 @@ This is a retrospective structural study, not an executable entry strategy. Wave
 
 ## Results
 Completed positive waves: **263**.
-Bearish wave divergences: **51**.
+Bearish wave divergences: **52**.
 
 | Wave confirmed UTC | Price high previous → current | Delta peak previous → current | Return next 6h | Return next 12h |
 |---|---:|---:|---:|---:|
@@ -64,6 +64,7 @@ Bearish wave divergences: **51**.
 | 2026-12-10T08:00:00+00:00 | 1518.35 → 1541.74 | 122.37 → 64.17 | +0.59% | +0.63% |
 | 2026-12-18T08:00:00+00:00 | 1417.90 → 1508.54 | 101.20 → 72.31 | +1.98% | +4.56% |
 | 2026-12-20T01:00:00+00:00 | 1508.54 → 1589.97 | 72.31 → 62.97 | -0.77% | +0.08% |
+| 2026-12-26T01:00:00+00:00 | 1584.57 → 1625.73 | 118.65 → 56.24 | -1.42% | N/A |
 
 ## Limitations
 - No commissions, spread, funding or slippage included.
